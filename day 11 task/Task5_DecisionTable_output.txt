@@ -1,0 +1,14 @@
+ID   Name             Age      Income  Score  Decision         Rate  Product                  Remarks
+------------------------------------------------------------------------------------------------------------------------------
+1    Arjun Mehta       32    85000.00    780  APPROVED        9.50%  Gold Personal Loan       All checks passed
+2    Priya Nair        28    60000.00    720  MANUAL_REVIEW  11.00%  Standard Personal Loan   Obligations between 40% and 50%
+3    Rohit Verma       19    40000.00    700  REJECTED            -  -                        Age outside 21-60
+4    Sneha Kulkarni    35        0.00    760  INVALID             -  -                        Zero or negative income
+5    Imran Shaikh      45   120000.00    820  APPROVED        8.50%  Platinum Personal Loan   All checks passed
+6    Kavita Rao        -5    55000.00    690  INVALID             -  -                        Negative age
+7    Deepak Joshi      41    50000.00    640  REJECTED            -  -                        Credit score below 650
+8    Neha Iyer         38    95000.00    910  INVALID             -  -                        Credit score out of range
+9    Vikram Singh      52    70000.00    705  APPROVED       11.00%  Standard Personal Loan   All checks passed
+
+Applicants listed    : 10
+Applicants processed : 9

@@ -1,0 +1,9 @@
+MOT-100231  Ravi Kumar  Draft
+MOT-100231  Ravi Kumar  Active
+MOT-100231  Ravi Kumar  Lapsed
+MOT-100231  Ravi Kumar  Cancelled
+Rejected: Cancelled -> Active is not allowed
+DRAFT -> Draft
+ACTIVE -> Active
+LAPSED -> Lapsed
+CANCELLED -> Cancelled

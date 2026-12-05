@@ -1,0 +1,18 @@
+Task 5 - Adding a Home policy without touching existing classes
+
+What was added
+HomePolicy extends Policy and overrides calculatePremium(). That is the only new class.
+Policy, MotorPolicy, HealthPolicy, TravelPolicy, PolicyStatus and Reportable are unchanged.
+The loop that prints the premiums is also unchanged. It works on Policy references, so it
+picked up the two HomePolicy objects without any edit (see Task5_HomePolicy_output.txt).
+
+How this follows the open/closed principle
+The principle says a class should be open for extension but closed for modification.
+- Open for extension: a new policy type is added by writing a new subclass.
+- Closed for modification: no tested class has to be edited, so the premium logic of
+  motor, health and travel cannot be broken by this change.
+
+If the premium calculation had been one method with an if-else on policy type, a Home
+policy would have meant editing that method and re-testing every other type. Because each
+subclass owns its own formula and callers only use the abstract calculatePremium(),
+runtime polymorphism selects the right formula and nothing else needs to change.

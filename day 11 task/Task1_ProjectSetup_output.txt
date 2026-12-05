@@ -1,0 +1,11 @@
+Loan Eligibility Engine - applicants loaded: 10
+1  Arjun Mehta  age 32  income 85000.0
+2  Priya Nair  age 28  income 60000.0
+3  Rohit Verma  age 19  income 40000.0
+4  Sneha Kulkarni  age 35  income 0.0
+5  Imran Shaikh  age 45  income 120000.0
+6  Kavita Rao  age -5  income 55000.0
+7  Deepak Joshi  age 41  income 50000.0
+8  Neha Iyer  age 38  income 95000.0
+9  Vikram Singh  age 52  income 70000.0
+10  Anita Dsouza  age 30  income 65000.0

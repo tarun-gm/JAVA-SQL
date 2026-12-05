@@ -1,0 +1,10 @@
+equals           : true
+same hashCode    : true
+get(new L101)    : 18
+size after re-put: 2
+L101 updated to  : 19
+without equals   : null
+
+[L101-Asha Raman, L102-Bala Kumar]
+[L101-Asha Raman]
+null

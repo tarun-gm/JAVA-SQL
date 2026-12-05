@@ -1,0 +1,6 @@
+1  Arjun Mehta  APPROVED  9.5%  Gold Personal Loan
+2  Priya Nair  MANUAL_REVIEW  11.0%  Standard Personal Loan
+3  Rohit Verma  REJECTED  Age outside 21-60
+5  Imran Shaikh  APPROVED  8.5%  Platinum Personal Loan
+7  Deepak Joshi  REJECTED  Credit score below 650
+9  Vikram Singh  APPROVED  11.0%  Standard Personal Loan

@@ -1,0 +1,15 @@
+Valid records
+  L101  Asha     2024-03-01  P
+  L102  Bala     2024-03-01  A
+  L109  Hari     2024-03-02  P
+
+Malformed lines
+  line 3: "L103│Chitra│2024-03-01"       -> expected 4 fields, found 3
+  line 4: "L104│Dev│2024-13-45│P"        -> invalid date
+  line 5: "X105│Esha│2024-03-01│P"       -> bad learner id
+  line 6: "L106││2024-03-01│P"           -> name is blank
+  line 7: "L107│Farid│2024-03-01│X"      -> status must be P or A
+  line 8: "L108│Gita│2024-03-01│P│extra" -> expected 4 fields, found 5
+  line 9: ""                             -> empty line
+
+Read 10, valid 3, malformed 7

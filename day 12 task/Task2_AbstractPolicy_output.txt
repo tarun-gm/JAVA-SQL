@@ -1,0 +1,6 @@
+Number      Type           Holder           Status          Premium
+MOT-100231  MotorPolicy    Ravi Kumar       Draft         23,375.00
+HLT-200415  HealthPolicy   Meena Iyer       Draft         12,150.00
+TRV-300782  TravelPolicy   Arun Das         Draft         10,000.00
+Rejected: Invalid policy number: 12345
+Rejected: Sum insured must be positive

@@ -1,0 +1,13 @@
+String is immutable
+  s            : attendance
+  s.toUpperCase: ATTENDANCE
+  s.concat     : attendance-report
+  s unchanged  : attendance
+
+StringBuilder is mutable
+  same object  : true
+  value        : attendance-report
+
+Thread-safety test: 8 threads x 200000 appends of "ab", expected length 3200000
+  StringBuilder length: 1379792  (lost 1820208), errors: 0
+  StringBuffer  length: 3200000, errors: 0

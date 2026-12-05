@@ -1,0 +1,11 @@
+1  Arjun Mehta  APPROVED  All checks passed
+2  Priya Nair  MANUAL_REVIEW  Obligations between 40% and 50%
+3  Rohit Verma  REJECTED  Age outside 21-60
+4  Sneha Kulkarni  INVALID record, skipped
+5  Imran Shaikh  APPROVED  All checks passed
+6  Kavita Rao  INVALID record, skipped
+7  Deepak Joshi  REJECTED  Credit score below 650
+8  Neha Iyer  INVALID record, skipped
+9  Vikram Singh  APPROVED  All checks passed
+Daily approval limit reached
+Processed 9 of 10, approved 3

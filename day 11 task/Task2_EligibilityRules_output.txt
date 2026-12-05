@@ -1,0 +1,7 @@
+1  Arjun Mehta  APPROVED  All checks passed
+2  Priya Nair  MANUAL_REVIEW  Obligations between 40% and 50%
+3  Rohit Verma  REJECTED  Age outside 21-60
+5  Imran Shaikh  APPROVED  All checks passed
+7  Deepak Joshi  REJECTED  Credit score below 650
+9  Vikram Singh  APPROVED  All checks passed
+10  Anita Dsouza  REJECTED  Employment type not eligible

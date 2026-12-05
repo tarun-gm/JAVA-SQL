@@ -1,0 +1,13 @@
+Number      Type           Holder           Status          Premium
+MOT-100231  MotorPolicy    Ravi Kumar       Draft         23,375.00
+MOT-100232  MotorPolicy    Sandeep Rao      Draft         30,000.00
+MOT-100233  MotorPolicy    Farah Khan       Draft         13,500.00
+HLT-200415  HealthPolicy   Meena Iyer       Draft         12,150.00
+HLT-200416  HealthPolicy   Kiran Patel      Draft          7,000.00
+HLT-200417  HealthPolicy   Joseph Mathew    Draft         13,500.00
+TRV-300782  TravelPolicy   Arun Das         Draft         10,000.00
+TRV-300783  TravelPolicy   Lakshmi Nair     Draft          1,900.00
+HOM-400101  HomePolicy     Suresh Menon     Draft         12,750.00
+HOM-400102  HomePolicy     Divya Reddy      Draft          6,300.00
+
+Total premium for 10 policies: 130,475.00

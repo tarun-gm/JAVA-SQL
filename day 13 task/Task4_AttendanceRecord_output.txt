@@ -1,0 +1,8 @@
+AttendanceRecord[learnerId=L101, date=2024-03-01, present=true]
+equals   : true
+hashCode : true
+set size : 1
+reflection change blocked: Can not set final boolean field com.training.attendance.task4.AttendanceRecord.present to java.lang.Boolean
+original : AttendanceRecord[learnerId=L101, date=2024-03-01, present=true]
+corrected: AttendanceRecord[learnerId=L101, date=2024-03-01, present=false]
+rejected : learnerId is required
