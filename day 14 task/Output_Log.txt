@@ -1,0 +1,100 @@
+TASK 1: INVENTORY
+Product added: Laptop
+Product added: Mouse
+Product added: Chair
+Product added: Table
+Product added: Keyboard
+Product added: Desk Lamp
+Stock updated: Mouse (5 -> 12)
+Stock updated: Table (8 -> 6)
+Product not found: P999
+Product removed: Desk Lamp
+Product not found: P999
+
+Low Stock Products (below 10):
+P104 - Table - Furniture - Stock: 6
+
+TASK 2: SORTING
+
+Natural Order (category, stock descending, name):
+P105 - Keyboard - Electronics - Stock: 20
+P101 - Laptop - Electronics - Stock: 20
+P102 - Mouse - Electronics - Stock: 12
+P103 - Chair - Furniture - Stock: 15
+P104 - Table - Furniture - Stock: 6
+
+Stock Descending:
+P105 - Keyboard - Electronics - Stock: 20
+P101 - Laptop - Electronics - Stock: 20
+P103 - Chair - Furniture - Stock: 15
+P102 - Mouse - Electronics - Stock: 12
+P104 - Table - Furniture - Stock: 6
+
+Name Order:
+P103 - Chair - Furniture - Stock: 15
+P105 - Keyboard - Electronics - Stock: 20
+P101 - Laptop - Electronics - Stock: 20
+P102 - Mouse - Electronics - Stock: 12
+P104 - Table - Furniture - Stock: 6
+
+Lowest Stock First (reorder view):
+P104 - Table - Furniture - Stock: 6
+P102 - Mouse - Electronics - Stock: 12
+P103 - Chair - Furniture - Stock: 15
+P105 - Keyboard - Electronics - Stock: 20
+P101 - Laptop - Electronics - Stock: 20
+
+TASK 3: RECENT MOVEMENTS
+Log so far (9 entries, latest first):
+P106 removed
+P104 stock 8 -> 6
+P102 stock 5 -> 12
+P106 added with stock 15
+P105 added with stock 20
+P104 added with stock 8
+P103 added with stock 15
+P102 added with stock 5
+P101 added with stock 20
+Stock updated: Laptop (20 -> 25)
+Stock updated: Mouse (12 -> 30)
+Stock updated: Table (6 -> 40)
+Stock updated: Chair (15 -> 9)
+Stock updated: Keyboard (20 -> 18)
+
+After more movements, only the last 10 are kept:
+P105 stock 20 -> 18
+P103 stock 15 -> 9
+P104 stock 6 -> 40
+P102 stock 12 -> 30
+P101 stock 20 -> 25
+P106 removed
+P104 stock 8 -> 6
+P102 stock 5 -> 12
+P106 added with stock 15
+P105 added with stock 20
+
+TASK 4: GENERIC REPOSITORY
+Products:
+P202 - Bookshelf - Furniture - Stock: 7
+P201 - Monitor - Electronics - Stock: 14
+
+Suppliers:
+S102 - XYZ Suppliers
+S101 - ABC Suppliers
+
+Find P201: P201 - Monitor - Electronics - Stock: 14
+Find S102: S102 - XYZ Suppliers
+After removing P202, find P202: null
+
+TASK 5: AUTOBOXING
+Autoboxing: 100
+Unboxing: 100
+
+100 == 100: true
+100 equals 100: true
+200 == 200: false
+200 equals 200: true
+127 == 127: true
+128 == 128: false
+Same stock using ==     : false
+Same stock using equals : true

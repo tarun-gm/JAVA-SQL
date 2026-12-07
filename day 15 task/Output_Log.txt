@@ -1,0 +1,54 @@
+TASK 1: DISCOUNT RULES
+Early Bird   configured: 50000.00 -> 45000.00
+Sibling      configured: 50000.00 -> 47500.00
+Scholarship  configured: 50000.00 -> 42500.00
+
+TASK 2: DISCOUNT CHAINING
+andThen order : [Early Bird, Sibling, Scholarship]
+andThen fee   : 36337.50
+compose order : [Early Bird, Sibling, Scholarship]
+compose fee   : 36337.50
+reversed order: [Scholarship, Sibling, Early Bird]
+reversed fee  : 36337.50
+
+Percentage then flat waiver: 43000.00
+Flat waiver then percentage: 43200.00
+
+TASK 3: PROCEDURAL VS FUNCTIONAL
+Early    Sibling  Scholarship    Procedural   Functional  Same
+true     true     true             36337.50     36337.50  true
+true     false    false            45000.00     45000.00  true
+false    true     false            47500.00     47500.00  true
+false    false    true             42500.00     42500.00  true
+true     false    true             38250.00     38250.00  true
+false    false    false            50000.00     50000.00  true
+
+Rahul  domain: procedural=gmail.com    functional=gmail.com
+Meena  domain: procedural=no email     functional=no email
+Arun   domain: procedural=school.edu   functional=school.edu
+Names (procedural): Rahul, Meena, Arun
+Names (functional): Rahul, Meena, Arun
+
+TASK 4: METHOD REFERENCES
+Static          : 45000.0
+Bound instance  : 47500.0
+Unbound instance: STUDENT
+Constructor     : Rahul
+Constructor (2) : meena@school.edu
+
+All four in one example:
+RAHUL pays 42750.0
+MEENA pays 42750.0
+ARUN pays 42750.0
+
+TASK 5: OPTIONAL
+Misuse 1 (field)     : Optional[rahul@gmail.com]
+Correct 1 (return)   : rahul@gmail.com
+Misuse 2 (parameter) : Scholarship
+Misuse 2 (null)      : NullPointerException, the Optional itself was null
+Correct 2 (parameter): Scholarship
+Correct 2 (parameter): no discount given
+Misuse 3 (isPresent) : Early Bird
+Correct 3 (ifPresent): Early Bird
+Correct 3 (orElse)   : No Discount
+Correct 3 (map)      : EARLY BIRD
