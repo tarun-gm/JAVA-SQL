@@ -1,0 +1,47 @@
+### Only @Tag("smoke")
+  finished: TC32 null applicant throws InvalidApplicantException
+  finished: TC15 FAIR credit band is REFERRED to manual underwriting
+  finished: TC30 clean applicant is APPROVED at 8.5%
+Test run finished after 298 ms
+[         8 containers found      ]
+[         0 containers skipped    ]
+[         8 containers started    ]
+[         0 containers aborted    ]
+[         8 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[        12 tests successful      ]
+[         0 tests failed          ]
+
+### Only @Tag("regression")
+  finished: Service can be built with a custom rules object
+  finished: Existing EMIs count towards the debt-burden rule
+  finished: TC06/TC32 invalid data throws InvalidApplicantException with a clear message
+  finished: TC23 EMI burden too high is REJECTED
+  finished: TC14 POOR credit score is REJECTED
+  finished: age 20 -> 20
+  finished: age 61 -> 61
+  finished: income 24999 -> 30
+  finished: salaried 0 yrs -> 30
+  finished: self employed 2 yrs -> 30
+  finished: unemployed -> 30
+  finished: amount below minimum -> 30
+  finished: amount above 20x income -> 30
+  finished: GOOD credit band is APPROVED at 10%
+  finished: TC31 several failures are all reported
+Test run finished after 496 ms
+[        16 containers found      ]
+[         0 containers skipped    ]
+[        16 containers started    ]
+[         0 containers aborted    ]
+[        16 containers successful ]
+[         0 containers failed     ]
+[        64 tests found           ]
+[         1 tests skipped         ]
+[        63 tests started         ]
+[         0 tests aborted         ]
+[        63 tests successful      ]
+[         0 tests failed          ]

@@ -1,0 +1,128 @@
+  finished: Service can be built with a custom rules object
+  finished: Existing EMIs count towards the debt-burden rule
+  finished: TC06/TC32 invalid data throws InvalidApplicantException with a clear message
+  finished: TC32 null applicant throws InvalidApplicantException
+  finished: TC23 EMI burden too high is REJECTED
+  finished: TC15 FAIR credit band is REFERRED to manual underwriting
+  finished: TC14 POOR credit score is REJECTED
+  finished: age 20 -> 20
+  finished: age 61 -> 61
+  finished: income 24999 -> 30
+  finished: salaried 0 yrs -> 30
+  finished: self employed 2 yrs -> 30
+  finished: unemployed -> 30
+  finished: amount below minimum -> 30
+  finished: amount above 20x income -> 30
+  finished: TC30 clean applicant is APPROVED at 8.5%
+  finished: GOOD credit band is APPROVED at 10%
+  finished: TC31 several failures are all reported
+.
++-- JUnit Platform Suite [OK]
++-- JUnit Jupiter [OK]
+| +-- R2 - Credit score bands [OK]
+| | +-- Scores outside 300-900 throw IllegalArgumentException [OK]
+| | | +-- score 299 is rejected as invalid [OK]
+| | | +-- score 0 is rejected as invalid [OK]
+| | | +-- score -5 is rejected as invalid [OK]
+| | | +-- score 901 is rejected as invalid [OK]
+| | | '-- score 1000 is rejected as invalid [OK]
+| | +-- Each band carries its interest rate [OK]
+| | +-- High scores are always EXCELLENT [OK]
+| | | +-- score 750 is EXCELLENT [OK]
+| | | +-- score 800 is EXCELLENT [OK]
+| | | +-- score 850 is EXCELLENT [OK]
+| | | '-- score 900 is EXCELLENT [OK]
+| | +-- Low scores are always POOR [OK]
+| | | +-- score 300 is POOR [OK]
+| | | +-- score 350 is POOR [OK]
+| | | +-- score 450 is POOR [OK]
+| | | '-- score 549 is POOR [OK]
+| | '-- Band boundaries map to the right band [OK]
+| |   +-- score 300 -> POOR [OK]
+| |   +-- score 549 -> POOR [OK]
+| |   +-- score 550 -> FAIR [OK]
+| |   +-- score 649 -> FAIR [OK]
+| |   +-- score 650 -> GOOD [OK]
+| |   +-- score 749 -> GOOD [OK]
+| |   +-- score 750 -> EXCELLENT [OK]
+| |   '-- score 900 -> EXCELLENT [OK]
+| +-- Loan eligibility - end to end through all six rules [OK]
+| | +-- Service can be built with a custom rules object [OK]
+| | +-- Existing EMIs count towards the debt-burden rule [OK]
+| | +-- TC06/TC32 invalid data throws InvalidApplicantException with a clear message [OK]
+| | +-- TC32 null applicant throws InvalidApplicantException [OK]
+| | +-- TC23 EMI burden too high is REJECTED [OK]
+| | +-- TC15 FAIR credit band is REFERRED to manual underwriting [OK]
+| | +-- TC14 POOR credit score is REJECTED [OK]
+| | +-- Combined income of two applicants should lift an income-based rejection [S] Co-applicant income is out of scope until the business confirms the rule (ticket LOAN-142)
+| | +-- Each single rule failure is REJECTED with its own reason [OK]
+| | | +-- age 20 -> 20 [OK]
+| | | +-- age 61 -> 61 [OK]
+| | | +-- income 24999 -> 30 [OK]
+| | | +-- salaried 0 yrs -> 30 [OK]
+| | | +-- self employed 2 yrs -> 30 [OK]
+| | | +-- unemployed -> 30 [OK]
+| | | +-- amount below minimum -> 30 [OK]
+| | | '-- amount above 20x income -> 30 [OK]
+| | +-- TC30 clean applicant is APPROVED at 8.5% [OK]
+| | +-- GOOD credit band is APPROVED at 10% [OK]
+| | '-- TC31 several failures are all reported [OK]
+| +-- Rules R1, R3, R4, R5, R6 [OK]
+| | +-- R6 employment type and experience [OK]
+| | | +-- SALARIED with 0 yrs -> eligible = false [OK]
+| | | +-- SALARIED with 1 yrs -> eligible = true [OK]
+| | | +-- SALARIED with 10 yrs -> eligible = true [OK]
+| | | +-- SELF_EMPLOYED with 2 yrs -> eligible = false [OK]
+| | | +-- SELF_EMPLOYED with 3 yrs -> eligible = true [OK]
+| | | +-- UNEMPLOYED with 0 yrs -> eligible = false [OK]
+| | | '-- UNEMPLOYED with 30 yrs -> eligible = false [OK]
+| | +-- R5 amount 50,000..min(20x income, 50 lakh) [OK]
+| | | +-- amount 49999, income 100000 -> allowed = false [OK]
+| | | +-- amount 50000, income 100000 -> allowed = true [OK]
+| | | +-- amount 2000000, income 100000 -> allowed = true [OK]
+| | | +-- amount 2000001, income 100000 -> allowed = false [OK]
+| | | +-- amount 5000000, income 300000 -> allowed = true [OK]
+| | | +-- amount 5000001, income 300000 -> allowed = false [OK]
+| | | '-- amount 500000, income 0 -> allowed = false [OK]
+| | +-- R1 age boundaries 21..60 [OK]
+| | | +-- age 35 eligible = true [OK]
+| | | +-- age 21 eligible = true [OK]
+| | | +-- age 20 eligible = false [OK]
+| | | +-- age 60 eligible = true [OK]
+| | | +-- age 61 eligible = false [OK]
+| | | '-- age 0 eligible = false [OK]
+| | +-- R3 minimum monthly income 25,000 [OK]
+| | | +-- income 24999 sufficient = false [OK]
+| | | +-- income 25000 sufficient = true [OK]
+| | | +-- income 25001 sufficient = true [OK]
+| | | +-- income 0 sufficient = false [OK]
+| | | '-- income 150000 sufficient = true [OK]
+| | +-- Rule limits are the documented constants [OK]
+| | '-- R4 total EMI must be at most 50% of income [OK]
+| |   +-- income 80000, existing 5000, new 10000 -> within = true [OK]
+| |   +-- income 40000, existing 10000, new 10000 -> within = true [OK]
+| |   +-- income 40000, existing 10000, new 10001 -> within = false [OK]
+| |   +-- income 40000, existing 0, new 20000 -> within = true [OK]
+| |   +-- income 0, existing 0, new 100 -> within = false [OK]
+| |   '-- income -10, existing 0, new 0 -> within = false [OK]
+| '-- EMI calculator [OK]
+|   +-- 0% interest is simply principal divided by months [OK]
+|   +-- 100,000 at 12% for 12 months is about 8,884.88 [OK]
+|   '-- Invalid arguments throw IllegalArgumentException [OK]
+'-- JUnit Vintage [OK]
+
+Test run finished after 655 ms
+[        17 containers found      ]
+[         0 containers skipped    ]
+[        17 containers started    ]
+[         0 containers aborted    ]
+[        17 containers successful ]
+[         0 containers failed     ]
+[        76 tests found           ]
+[         1 tests skipped         ]
+[        75 tests started         ]
+[         0 tests aborted         ]
+[        75 tests successful      ]
+[         0 tests failed          ]
+
+

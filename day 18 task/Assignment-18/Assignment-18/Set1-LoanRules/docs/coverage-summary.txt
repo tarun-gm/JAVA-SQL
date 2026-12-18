@@ -1,0 +1,14 @@
+PACKAGE / CLASS                                   LINES            BRANCHES
+com/hexaware/loan/model                         4/4    100.0%     0/0    100.0%
+   EmploymentType                               1/1    100.0%     0/0    100.0%
+   Applicant                                    1/1    100.0%     0/0    100.0%
+   LoanDecision                                 1/1    100.0%     0/0    100.0%
+   Decision                                     1/1    100.0%     0/0    100.0%
+com/hexaware/loan/business                     60/60   100.0%    79/79   100.0%
+   LoanEligibilityService                      32/32   100.0%    40/40   100.0%
+   EmiCalculator                                7/7    100.0%     8/8    100.0%
+   EligibilityRules                            11/11   100.0%    21/21   100.0%
+   CreditBand                                  10/10   100.0%    10/10   100.0%
+com/hexaware/loan/exception                     1/1    100.0%     0/0    100.0%
+   InvalidApplicantException                    1/1    100.0%     0/0    100.0%
+TOTAL                                          65/65   100.0%    79/79   100.0%

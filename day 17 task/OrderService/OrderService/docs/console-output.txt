@@ -1,0 +1,87 @@
+Connecting with DbConfig[user=orderapp, url=<hidden>, password=<hidden>]
+
+========================================================================
+TASK 1 - OrderDao CRUD (PreparedStatement + try-with-resources)
+========================================================================
+create      -> new order id = 4
+findById    -> Order[orderId=4, customerName=dave, productId=2, quantity=3, totalAmount=4500.00, status=PENDING, createdAt=2026-12-18T08:48:09]
+updateStatus-> true
+findById    -> SHIPPED
+list        -> 4 orders
+              Order[orderId=1, customerName=alice, productId=1, quantity=1, totalAmount=55000.00, status=PLACED, createdAt=2026-12-18T08:48:03]
+              Order[orderId=2, customerName=bob, productId=2, quantity=2, totalAmount=3000.00, status=PLACED, createdAt=2026-12-18T08:48:03]
+              Order[orderId=3, customerName=carol, productId=3, quantity=1, totalAmount=3200.00, status=SHIPPED, createdAt=2026-12-18T08:48:03]
+              Order[orderId=4, customerName=dave, productId=2, quantity=3, totalAmount=4500.00, status=SHIPPED, createdAt=2026-12-18T08:48:09]
+delete      -> true
+findById    -> false (empty after delete)
+
+========================================================================
+TASK 2 - sp_place_order via CallableStatement + rollback
+========================================================================
+-- Case A: sufficient stock (order 2 headphones)
+   OUT orderId=5 total=6400.00 | stock 5 -> 3
+
+-- Case B: insufficient stock (order 100 headphones)
+   BEFORE: stock=3  orders=4  audit rows=1
+   Caught business exception: Insufficient stock - order rolled back
+   Cause (SQLException): (conn=28) Insufficient stock
+   AFTER : stock=3  orders=4  audit rows=1
+   => The PENDING order row and the audit row inserted by the procedure
+      were rolled back; nothing changed. Atomicity proven.
+
+========================================================================
+TASK 3 - SQL injection: Statement vs PreparedStatement
+========================================================================
+-- VULNERABLE: Statement built by string concatenation
+   legit input  : alice
+   rows returned: 1
+   attack input : nobody' OR '1'='1
+   executed SQL : SELECT order_id, customer_name FROM orders WHERE customer_name = 'nobody' OR '1'='1'
+   rows returned: 4   <-- ALL customers leaked!
+
+-- SAFE: PreparedStatement with ? placeholder
+   attack input : nobody' OR '1'='1
+   rows returned: 0   <-- treated as a plain name, no match
+   legit input  : alice
+   rows returned: 1
+
+========================================================================
+TASK 4 - vw_order_summary mapped to OrderSummary records
+========================================================================
+ID   CUSTOMER PRODUCT      QTY  TOTAL      STATUS  
+1    alice    Laptop       1    55000.00   PLACED  
+2    bob      Keyboard     2    3000.00    PLACED  
+3    carol    Headphones   1    3200.00    SHIPPED 
+5    erin     Headphones   2    6400.00    PLACED  
+(4 rows)
+
+========================================================================
+TASK 5 - 20 concurrent orders (ExecutorService)
+========================================================================
+
+-- Fixed thread pool (5 platform threads), stock=20
+   task 1 [false] OK orderId=7
+   task 2 [false] OK orderId=11
+   task 3 [false] OK orderId=10
+   task 4 [false] OK orderId=9
+   ... placed=20 rejected=0 finalStock=0 time=157 ms
+
+-- Virtual-thread-per-task executor, stock=15
+   task 1 [true] OK orderId=28
+   task 2 [true] OK orderId=27
+   task 3 [true] OK orderId=30
+   task 4 [true] OK orderId=29
+   task 16 REJECTED (insufficient stock)
+   task 17 REJECTED (insufficient stock)
+   task 18 REJECTED (insufficient stock)
+   task 19 REJECTED (insufficient stock)
+   task 20 REJECTED (insufficient stock)
+   ... placed=15 rejected=5 finalStock=0 time=145 ms
+
+Why each task needs its OWN Connection:
+  * A JDBC Connection is NOT thread-safe: it carries one session, one transaction and one
+    statement stream. Two threads sharing it would interleave their SQL on one socket.
+  * setAutoCommit(false)/commit()/rollback() apply to the whole connection, so one task's
+    commit would also commit (or its rollback would undo) another task's work.
+  * Separate connections let MySQL isolate the transactions and use row locks
+    (SELECT ... FOR UPDATE in the procedure) to serialise access to the same product.
