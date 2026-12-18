@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker>
+  </defs>
+  <rect width="1100" height="800" fill="#ffffff"/>
+  <text x="550" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a4d">Customer-Statement Service – Secure AWS Deployment (MySQL 8.4 LTS)</text>
+
+  <!-- users -->
+  <rect x="470" y="45" width="160" height="40" rx="8" fill="#eef" stroke="#334"/>
+  <text x="550" y="70" text-anchor="middle">Bank customers (HTTPS)</text>
+  <line x1="550" y1="85" x2="550" y2="118" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="440" y="120" width="220" height="30" rx="6" fill="#fde" stroke="#a36"/>
+  <text x="550" y="140" text-anchor="middle">Route 53 + AWS WAF + ACM (TLS)</text>
+  
+
+  <!-- VPC -->
+  <rect x="20" y="170" width="1060" height="540" rx="12" fill="#f7fbff" stroke="#2a6fb0" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="35" y="192" font-weight="bold" fill="#2a6fb0">VPC 10.0.0.0/16 (2 Availability Zones)</text>
+
+  <!-- public tier -->
+  <rect x="40" y="205" width="1020" height="115" rx="8" fill="#e8f7e8" stroke="#3a8a3a"/>
+  <text x="52" y="224" font-weight="bold" fill="#3a8a3a">PUBLIC SUBNETS (10.0.0.0/24 AZ-a, 10.0.1.0/24 AZ-b) – no application or data here</text>
+  <rect x="300" y="238" width="250" height="60" rx="8" fill="#fff" stroke="#3a8a3a" stroke-width="2"/>
+  <text x="425" y="262" text-anchor="middle" font-weight="bold">Application Load Balancer</text>
+  <text x="425" y="280" text-anchor="middle" font-size="11">HTTPS:443 only · SG: 0.0.0.0/0 → 443</text>
+  <rect x="640" y="238" width="170" height="60" rx="8" fill="#fff" stroke="#3a8a3a"/>
+  <text x="725" y="262" text-anchor="middle" font-weight="bold">NAT Gateway (per AZ)</text>
+  <text x="725" y="280" text-anchor="middle" font-size="11">outbound-only internet</text>
+
+  <!-- app tier -->
+  <rect x="40" y="335" width="1020" height="150" rx="8" fill="#fff6e6" stroke="#c77a00"/>
+  <text x="52" y="354" font-weight="bold" fill="#c77a00">PRIVATE APP SUBNETS (10.0.10.0/24, 10.0.11.0/24)</text>
+  <rect x="100" y="368" width="260" height="105" rx="8" fill="#fff" stroke="#c77a00" stroke-width="2"/>
+  <text x="230" y="390" text-anchor="middle" font-weight="bold">ECS Fargate task (AZ-a)</text>
+  <text x="230" y="410" text-anchor="middle" font-size="11">statement-service container</text>
+  <text x="230" y="426" text-anchor="middle" font-size="11">non-root user · read-only rootfs</text>
+  <text x="230" y="442" text-anchor="middle" font-size="11">image from ECR (scanned)</text>
+  <text x="230" y="458" text-anchor="middle" font-size="11">SG: only from ALB SG → 8080</text>
+  <rect x="400" y="368" width="260" height="105" rx="8" fill="#fff" stroke="#c77a00" stroke-width="2"/>
+  <text x="530" y="390" text-anchor="middle" font-weight="bold">ECS Fargate task (AZ-b)</text>
+  <text x="530" y="410" text-anchor="middle" font-size="11">statement-service container</text>
+  <text x="530" y="426" text-anchor="middle" font-size="11">auto-scaling on CPU / requests</text>
+  <text x="530" y="442" text-anchor="middle" font-size="11">secrets injected at start-up</text>
+  <text x="530" y="458" text-anchor="middle" font-size="11">task role: least privilege</text>
+  <rect x="700" y="368" width="330" height="105" rx="8" fill="#fff" stroke="#c77a00" stroke-dasharray="4 3"/>
+  <text x="865" y="390" text-anchor="middle" font-weight="bold">VPC endpoints (PrivateLink)</text>
+  <text x="865" y="410" text-anchor="middle" font-size="11">S3 (gateway) · ECR api/dkr · Secrets Manager</text>
+  <text x="865" y="426" text-anchor="middle" font-size="11">KMS · CloudWatch Logs</text>
+  <text x="865" y="448" text-anchor="middle" font-size="11">AWS traffic stays on the AWS network</text>
+
+  <!-- data tier -->
+  <rect x="40" y="500" width="1020" height="195" rx="8" fill="#fdeaea" stroke="#b03030"/>
+  <text x="52" y="519" font-weight="bold" fill="#b03030">PRIVATE DATA SUBNETS (10.0.20.0/24, 10.0.21.0/24) – no route to the internet</text>
+  <rect x="100" y="535" width="260" height="140" rx="8" fill="#fff" stroke="#b03030" stroke-width="2"/>
+  <text x="230" y="558" text-anchor="middle" font-weight="bold">RDS for MySQL 8.4 LTS</text>
+  <text x="230" y="578" text-anchor="middle" font-size="11">Primary (AZ-a) + synchronous standby (AZ-b)</text>
+  <text x="230" y="594" text-anchor="middle" font-size="11">Multi-AZ · not publicly accessible</text>
+  <text x="230" y="610" text-anchor="middle" font-size="11">Encrypted at rest (KMS CMK)</text>
+  <text x="230" y="626" text-anchor="middle" font-size="11">TLS enforced (require_secure_transport)</text>
+  <text x="230" y="642" text-anchor="middle" font-size="11">SG: only from app SG → 3306</text>
+  <text x="230" y="658" text-anchor="middle" font-size="11">Automated backups + PITR (encrypted)</text>
+  <rect x="400" y="535" width="260" height="140" rx="8" fill="#fff" stroke="#b03030" stroke-width="2"/>
+  <text x="530" y="558" text-anchor="middle" font-weight="bold">S3 – statement PDFs</text>
+  <text x="530" y="578" text-anchor="middle" font-size="11">SSE-KMS encryption · Block Public Access</text>
+  <text x="530" y="594" text-anchor="middle" font-size="11">Versioning + Object Lock (retention)</text>
+  <text x="530" y="610" text-anchor="middle" font-size="11">Bucket policy: only via VPC endpoint</text>
+  <text x="530" y="626" text-anchor="middle" font-size="11">Access via pre-signed URLs from the app</text>
+  <rect x="700" y="535" width="330" height="140" rx="8" fill="#fff" stroke="#6a3ab0" stroke-width="2"/>
+  <text x="865" y="558" text-anchor="middle" font-weight="bold" fill="#6a3ab0">Security &amp; observability</text>
+  <text x="865" y="578" text-anchor="middle" font-size="11">Secrets Manager (DB credentials, rotation)</text>
+  <text x="865" y="594" text-anchor="middle" font-size="11">KMS customer-managed keys</text>
+  <text x="865" y="610" text-anchor="middle" font-size="11">CloudWatch logs / metrics / alarms</text>
+  <text x="865" y="626" text-anchor="middle" font-size="11">CloudTrail · GuardDuty · AWS Config</text>
+  <text x="865" y="642" text-anchor="middle" font-size="11">IAM roles + MFA, no long-lived keys</text>
+  <text x="865" y="658" text-anchor="middle" font-size="11">VPC Flow Logs → encrypted S3</text>
+
+  <!-- arrows inside VPC -->
+  <line x1="425" y1="298" x2="230" y2="368" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="425" y1="298" x2="530" y2="368" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="230" y1="473" x2="230" y2="535" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+  <text x="238" y="491" font-size="11" fill="#334">JDBC over TLS :3306</text>
+  <line x1="530" y1="473" x2="530" y2="535" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+  <text x="538" y="491" font-size="11" fill="#334">HTTPS via VPC endpoint</text>
+
+  <text x="550" y="740" text-anchor="middle" font-size="12" fill="#334">Traffic flow: Customer → WAF → ALB (public) → Fargate tasks (private) → RDS / S3 (private data tier). Only the ALB is reachable from the internet.</text>
+  <text x="550" y="760" text-anchor="middle" font-size="12" fill="#334">Azure equivalent: Front Door/App Gateway+WAF → Container Apps/AKS in VNet → MySQL Flexible Server (private access) + Blob (CMK) + Key Vault + Azure Monitor.</text>
+  <line x1="520" y1="150" x2="440" y2="236" stroke="#334" stroke-width="2" marker-end="url(#a)"/>
+</svg>

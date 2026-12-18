@@ -1,0 +1,24 @@
+Local run of the statement-service (JDK 21, MySQL 8.0 server in the authoring sandbox)
+Purpose: prove the secrets mechanism - the DB password is read from a mounted file at run time.
+The password is NOT in the image, NOT in an environment variable and NOT on the command line.
+
+$ echo -n '<password>' > /tmp/db_password && chmod 400 /tmp/db_password
+$ DB_URL='jdbc:mysql://localhost:3306/statements?useSSL=false' DB_USER=stmt_app \
+  DB_PASSWORD_FILE=/tmp/db_password PORT=8080 java -jar statement-service.jar
+statement-service listening on :8080
+
+$ curl -i localhost:8080/health
+{"status":"UP"}                                   [HTTP 200]
+
+$ curl -i localhost:8080/ready        (correct password from the file)
+{"status":"READY","database":"UP"}                [HTTP 200]
+
+$ curl -i localhost:8081/ready        (second instance, wrong password in the file)
+{"status":"NOT_READY","database":"DOWN"}          [HTTP 503]
+
+Application log for the failing instance (no URL, no user, no password printed):
+statement-service listening on :8081
+readiness check failed: SQLState=28000
+
+Search of the logs for the secret values: 0 matches.
+Application jar size: 4,449 bytes (the app itself is tiny; image size is dominated by the base image + JRE).

@@ -1,0 +1,39 @@
+{
+  "family": "statement-service",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/statement-service-execution-role",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/statement-service-task-role",
+  "containerDefinitions": [
+    {
+      "name": "statement-service",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/statement-service:1.0.0",
+      "essential": true,
+      "user": "10001:10001",
+      "readonlyRootFilesystem": true,
+      "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+      "environment": [
+        { "name": "DB_URL",  "value": "jdbc:mysql://<RDS_ENDPOINT>:3306/statements?sslMode=VERIFY_IDENTITY" },
+        { "name": "DB_USER", "value": "stmt_app" }
+      ],
+      "secrets": [
+        { "name": "DB_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:prod/statement-service/db:password::" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/statement-service",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "app"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"],
+        "interval": 30, "timeout": 5, "retries": 3, "startPeriod": 30
+      }
+    }
+  ]
+}
