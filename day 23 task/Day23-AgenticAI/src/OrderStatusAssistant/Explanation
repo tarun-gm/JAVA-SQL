@@ -1,0 +1,42 @@
+# Context Engineering and MCP – Order Status Assistant
+
+## Scenario
+A customer-service employee needs a reliable answer to “Where is my order?” The assistant obtains current information from the order service instead of guessing.
+
+## Context map
+| Context | Required information | Source |
+|---|---|---|
+| Goal | Give a current order update | System instruction |
+| Instructions | Request an order ID, look up the record and summarize it | Assistant configuration |
+| Constraints | Never guess missing data; show only permitted fields | Company policy |
+| Examples | A concise response containing status and expected delivery | Approved examples |
+| Data | Order ID, status, last update and estimated delivery | Order management system |
+
+## MCP components
+- Host: customer-service assistant application.
+- Client: MCP client inside the host.
+- Server: order-service MCP server.
+- Tool: `get_order_status`, which looks up an order using its ID.
+- Resource: permitted read-only order information, such as the current status record.
+
+## Example interaction
+1. The support employee enters order ID `ORD204`.
+2. The assistant checks that the ID is present.
+3. The MCP client sends a `get_order_status` request.
+4. The MCP server queries the order system.
+5. The server returns permitted fields to the assistant.
+6. The assistant summarizes the result. If no record exists, it asks the employee to verify the ID.
+
+## Tool versus resource
+An MCP tool performs an operation, such as searching for an order. An MCP resource provides information that can be read, such as the current order record.
+
+## Poor context effects
+- Missing ID: the assistant cannot identify the order and must ask for it.
+- Stale status: the response may be outdated; the assistant should show the last-updated time.
+- Incorrect permissions: the assistant may reveal data the employee should not see. Authorization must be enforced by the order service.
+
+## Context checks
+Test valid, unknown and missing IDs, recently updated orders, and users without permission. Confirm that the assistant does not invent information.
+
+## Conclusion
+Good context defines the assistant's goal, allowed data and limits. MCP connects it to the enterprise order system in a controlled way.

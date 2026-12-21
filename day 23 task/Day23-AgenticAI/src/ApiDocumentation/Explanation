@@ -1,0 +1,40 @@
+# Agentic SDLC – API Documentation Maintenance
+
+## Scenario
+A platform team needs its API reference to reflect changes made by developers. An agent detects changes, prepares a documentation draft, validates it and asks an owner to approve publication.
+
+## Workflow
+1. Detect a change through a repository event or scheduled scan.
+2. Read the changed source, API schema and current documentation.
+3. Compare the new and previous API definitions to identify changed endpoints, parameters and response fields.
+4. Draft the updated endpoint description and examples.
+5. Validate the draft against the API schema and check links and required sections.
+6. Send the draft to the API owner and security reviewer.
+7. Publish only after approval. If a published update is faulty, restore the prior documentation revision.
+
+## Tools and permissions
+| Tool | Purpose | Access |
+|---|---|---|
+| Git repository | Inspect source changes and commit history | Read-only |
+| API schema | Confirm endpoint and data definitions | Read-only |
+| Documentation workspace | Prepare an update | Draft only; publishing requires approval |
+| Validation script | Check schema consistency and links | Run checks |
+| Review system | Request and record approval | Create review request; merge requires approval |
+
+## Human checkpoints
+- API owner checks functional accuracy.
+- Security reviewer checks for internal-only details or sensitive information.
+- Documentation maintainer approves publication.
+
+## Risks and controls
+| Risk | Control |
+|---|---|
+| Incorrect endpoint details | Compare every generated field with the current API schema. |
+| Private implementation details exposed | Apply a publication filter and require security review. |
+| Old links or examples remain | Run link checks and regenerate examples from the current schema. |
+
+## Agent compared with code completion
+Code completion suggests code or text while a developer is working. This agent carries out a multi-step process: detect, inspect, draft, validate and request approval. It cannot publish without authorization.
+
+## Conclusion
+The agent reduces repetitive documentation work while schema validation and human approval protect accuracy and confidentiality.

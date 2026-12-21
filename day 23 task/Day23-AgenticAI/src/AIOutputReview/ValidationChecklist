@@ -1,0 +1,36 @@
+# AI Output Validation – Review Checklist
+
+## Scenario
+A development team must assess four AI-generated outputs before using them in a project.
+
+## Decisions
+| Output | Decision | Reason |
+|---|---|---|
+| SQL built by concatenating raw user input | Reject | May allow SQL injection. |
+| Summary mentions a library version that cannot be verified | Revise | Verify against official release information or remove the claim. |
+| Tests contain assertions that always pass | Reject | They do not demonstrate expected behaviour. |
+| Pagination explanation matches the requirement | Accept | It is consistent with the requirement, subject to technical review. |
+
+## Validation activities
+1. **Unsafe SQL:** Replace concatenation with `PreparedStatement`; test ordinary and malicious-looking inputs.
+2. **Unverified version:** Check the official project release page or package registry and correct unsupported claims.
+3. **Weak tests:** Add meaningful expected-versus-actual assertions; include valid, invalid and boundary cases; confirm a known defect makes a test fail.
+4. **Pagination explanation:** Check first page, last page, empty results and invalid page numbers against the requirement.
+
+## Security concern
+The SQL example is a security risk because untrusted input may be interpreted as part of a database command. Parameterized queries and least-privilege database access should be used.
+
+## Revised prompt examples
+- “Check this library-version claim against the official release notes I provide. Do not invent a version; label unsupported claims as unverified.”
+- “Write unit tests with meaningful assertions for valid, invalid and boundary inputs. Explain which defect each test is intended to detect.”
+
+## Definition of Done additions
+1. A developer reviews AI-generated code before merge.
+2. Security-sensitive changes are checked for injection, exposed secrets and access-control issues.
+3. Tests contain meaningful assertions and pass in CI.
+4. Dependency versions and licences are verified using authoritative sources.
+5. Technical claims are traceable to requirements or documentation.
+6. A human reviewer records the final decision.
+
+## Conclusion
+AI output is a draft, not proof of correctness. Testing, verification and human accountability are required before it is used.
